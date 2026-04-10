@@ -143,7 +143,11 @@ export default function QuranLandingPage() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-              <Button size="lg" className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white shadow-lg shadow-emerald-500/30 gap-2 h-14 text-base px-8">
+              <Button 
+                size="lg" 
+                className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white shadow-lg shadow-emerald-500/30 gap-2 h-14 text-base px-8"
+                onClick={() => window.open('https://omg10.com/4/10656840', '_blank')}
+              >
                 <Download className="w-5 h-5" />
                 حمّل التطبيق الآن
               </Button>
@@ -343,7 +347,11 @@ export default function QuranLandingPage() {
             <p className="text-lg md:text-xl opacity-90 max-w-2xl mx-auto mb-8">
               انضم لملايين المستخدمين الذين يستفيدون من هذا التطبيق المجاني بالكامل
             </p>
-            <Button size="lg" className="bg-white text-emerald-600 hover:bg-slate-50 h-14 text-base px-8 shadow-lg">
+            <Button 
+              size="lg" 
+              className="bg-white text-emerald-600 hover:bg-slate-50 h-14 text-base px-8 shadow-lg"
+              onClick={() => window.open('https://omg10.com/4/10656840', '_blank')}
+            >
               <Download className="w-5 h-5 ml-2" />
               حمّل التطبيق الآن مجاناً
             </Button>
