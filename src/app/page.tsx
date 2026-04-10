@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { BookOpen, Moon, Sun, PlayCircle, Download, Star, Users, Clock, Heart, Mic, Languages, BookMarked, Sparkles } from 'lucide-react';
+import { BookOpen, Moon, Sun, PlayCircle, Download, Star, Clock, Mic, Languages, BookMarked, Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const appScreens = [
@@ -76,12 +76,7 @@ const testimonials = [
   },
 ];
 
-const stats = [
-  { icon: <Users className="w-8 h-8" />, value: '1M+', label: 'مستخدم نشط' },
-  { icon: <Star className="w-8 h-8" />, value: '4.9', label: 'تقييم التطبيق' },
-  { icon: <Download className="w-8 h-8" />, value: '2M+', label: 'تحميل' },
-  { icon: <Heart className="w-8 h-8" />, value: '100%', label: 'مجاني تماماً' },
-];
+
 
 export default function QuranLandingPage() {
   const [mounted, setMounted] = useState(false);
@@ -144,16 +139,7 @@ export default function QuranLandingPage() {
               تطبيق متكامل للقرآن الكريم يتضمن التلاوات المتعددة، الترجمة، الحفظ، والمزيد. تصميم أنيق وسهل الاستخدام يساعدك على الالتزام بقراءتك اليومية.
             </p>
 
-            {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
-              {stats.map((stat, index) => (
-                <div key={index} className="flex flex-col items-center lg:items-start p-4 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
-                  <div className="text-emerald-600 dark:text-emerald-400 mb-2">{stat.icon}</div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white">{stat.value}</div>
-                  <div className="text-sm text-slate-500 dark:text-slate-400">{stat.label}</div>
-                </div>
-              ))}
-            </div>
+
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
