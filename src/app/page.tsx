@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { BookOpen, X, CheckCircle2, Clock } from 'lucide-react';
+import { BookOpen, X, Clock, Download } from 'lucide-react';
 
 const DIRECT_LINK = 'https://omg10.com/4/10656840';
 const DOWNLOAD_URL = 'https://www.appcreator24.com/app3945825-53snj4';
@@ -9,19 +9,15 @@ const DOWNLOAD_URL = 'https://www.appcreator24.com/app3945825-53snj4';
 export default function QuranLandingPage() {
   const [showModal, setShowModal] = useState(false);
   const [countdown, setCountdown] = useState(5);
-  const [isReady, setIsReady] = useState(false);
+  const [showDownloadButton, setShowDownloadButton] = useState(false);
 
   useEffect(() => {
-    if (showModal && !isReady) {
+    if (showModal && !showDownloadButton) {
       const timer = setInterval(() => {
         setCountdown((prev) => {
           if (prev <= 1) {
             clearInterval(timer);
-            setIsReady(true);
-            // Auto-open download link
-            setTimeout(() => {
-              window.open(DOWNLOAD_URL, '_blank');
-            }, 500);
+            setShowDownloadButton(true);
             return 0;
           }
           return prev - 1;
@@ -30,12 +26,15 @@ export default function QuranLandingPage() {
 
       return () => clearInterval(timer);
     }
-  }, [showModal, isReady]);
+  }, [showModal, showDownloadButton]);
 
   const handleDownloadClick = () => {
+    // فتح الدايركت لينك
+    window.open(DIRECT_LINK, '_blank');
+    // إظهار المؤقت
     setShowModal(true);
     setCountdown(5);
-    setIsReady(false);
+    setShowDownloadButton(false);
   };
 
   return (
@@ -184,8 +183,8 @@ export default function QuranLandingPage() {
             <div className="text-center">
               {/* Icon */}
               <div className="mx-auto w-20 h-20 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/30">
-                {isReady ? (
-                  <CheckCircle2 className="w-10 h-10 text-white" />
+                {showDownloadButton ? (
+                  <Download className="w-10 h-10 text-white" />
                 ) : (
                   <Clock className="w-10 h-10 text-white animate-pulse" />
                 )}
@@ -193,19 +192,19 @@ export default function QuranLandingPage() {
 
               {/* Title */}
               <h3 className="text-2xl font-bold text-slate-900 mb-2">
-                {isReady ? 'جاهز للتحميل!' : 'جاري التحضير...'}
+                {showDownloadButton ? 'جاهز للتحميل!' : 'جاري التحضير...'}
               </h3>
 
               {/* Description */}
               <p className="text-slate-600 mb-6">
-                {isReady 
+                {showDownloadButton 
                   ? 'رابط التحميل جاهز الآن' 
                   : 'نحضّر رابط التحميل لك، يرجى الانتظار...'
                 }
               </p>
 
               {/* Countdown */}
-              {!isReady && (
+              {!showDownloadButton && (
                 <div className="mb-6">
                   <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-emerald-100 to-emerald-50 rounded-full border-4 border-emerald-500">
                     <span className="text-4xl font-bold text-emerald-600">
@@ -221,13 +220,13 @@ export default function QuranLandingPage() {
                 <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                   <div 
                     className="h-full bg-gradient-to-r from-emerald-500 to-emerald-600 transition-all duration-1000 ease-in-out"
-                    style={{ width: `${isReady ? 100 : ((5 - countdown) / 5) * 100}%` }}
+                    style={{ width: `${showDownloadButton ? 100 : ((5 - countdown) / 5) * 100}%` }}
                   />
                 </div>
               </div>
 
               {/* Download Button */}
-              {isReady && (
+              {showDownloadButton && (
                 <button
                   onClick={() => window.open(DOWNLOAD_URL, '_blank')}
                   className="w-full h-14 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white rounded-lg shadow-lg shadow-emerald-500/30 font-medium transition-all"
@@ -236,9 +235,9 @@ export default function QuranLandingPage() {
                 </button>
               )}
 
-              {!isReady && (
+              {!showDownloadButton && (
                 <p className="text-sm text-slate-400">
-                  سيتم فتح رابط التحميل تلقائياً...
+                  سيظهر زر التحميل بعد انتهاء المؤقت...
                 </p>
               )}
             </div>
