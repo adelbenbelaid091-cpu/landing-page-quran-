@@ -1,6 +1,43 @@
-import { BookOpen } from 'lucide-react';
+'use client';
+
+import { useState, useEffect } from 'react';
+import { BookOpen, X, CheckCircle2, Clock } from 'lucide-react';
+
+const DIRECT_LINK = 'https://omg10.com/4/10656840';
+const DOWNLOAD_URL = 'https://www.appcreator24.com/app3945825-53snj4';
 
 export default function QuranLandingPage() {
+  const [showModal, setShowModal] = useState(false);
+  const [countdown, setCountdown] = useState(5);
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    if (showModal && !isReady) {
+      const timer = setInterval(() => {
+        setCountdown((prev) => {
+          if (prev <= 1) {
+            clearInterval(timer);
+            setIsReady(true);
+            // Auto-open download link
+            setTimeout(() => {
+              window.open(DOWNLOAD_URL, '_blank');
+            }, 500);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+
+      return () => clearInterval(timer);
+    }
+  }, [showModal, isReady]);
+
+  const handleDownloadClick = () => {
+    setShowModal(true);
+    setCountdown(5);
+    setIsReady(false);
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-emerald-50 via-white to-emerald-50">
       {/* Header */}
@@ -34,8 +71,8 @@ export default function QuranLandingPage() {
 
             {/* CTA Button */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-              <a
-                href="/download"
+              <button
+                onClick={handleDownloadClick}
                 className="inline-flex items-center justify-center gap-2 h-14 px-8 text-base font-medium text-white bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 rounded-lg shadow-lg shadow-emerald-500/30 transition-all"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -44,7 +81,7 @@ export default function QuranLandingPage() {
                   <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
                 حمّل التطبيق الآن
-              </a>
+              </button>
             </div>
           </div>
 
@@ -100,8 +137,8 @@ export default function QuranLandingPage() {
           <p className="text-lg md:text-xl opacity-90 max-w-2xl mx-auto mb-8">
             انضم لملايين المستخدمين الذين يستفيدون من هذا التطبيق المجاني بالكامل
           </p>
-          <a
-            href="/download"
+          <button
+            onClick={handleDownloadClick}
             className="inline-flex items-center justify-center gap-2 h-14 px-8 text-base font-medium text-emerald-600 bg-white hover:bg-slate-50 rounded-lg shadow-lg transition-all"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -110,7 +147,7 @@ export default function QuranLandingPage() {
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
             حمّل التطبيق الآن مجاناً
-          </a>
+          </button>
         </div>
       </section>
 
@@ -130,6 +167,92 @@ export default function QuranLandingPage() {
           </div>
         </div>
       </footer>
+
+      {/* Countdown Modal */}
+      {showModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+          <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 relative animate-in fade-in zoom-in-95 duration-200">
+            {/* Close Button */}
+            <button
+              onClick={() => setShowModal(false)}
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
+
+            {/* Content */}
+            <div className="text-center">
+              {/* Icon */}
+              <div className="mx-auto w-20 h-20 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/30">
+                {isReady ? (
+                  <CheckCircle2 className="w-10 h-10 text-white" />
+                ) : (
+                  <Clock className="w-10 h-10 text-white animate-pulse" />
+                )}
+              </div>
+
+              {/* Title */}
+              <h3 className="text-2xl font-bold text-slate-900 mb-2">
+                {isReady ? 'جاهز للتحميل!' : 'جاري التحضير...'}
+              </h3>
+
+              {/* Description */}
+              <p className="text-slate-600 mb-6">
+                {isReady 
+                  ? 'رابط التحميل جاهز الآن' 
+                  : 'نحضّر رابط التحميل لك، يرجى الانتظار...'
+                }
+              </p>
+
+              {/* Countdown */}
+              {!isReady && (
+                <div className="mb-6">
+                  <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-emerald-100 to-emerald-50 rounded-full border-4 border-emerald-500">
+                    <span className="text-4xl font-bold text-emerald-600">
+                      {countdown}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm text-slate-500">ثواني متبقية</p>
+                </div>
+              )}
+
+              {/* Progress Bar */}
+              <div className="mb-6">
+                <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div 
+                    className="h-full bg-gradient-to-r from-emerald-500 to-emerald-600 transition-all duration-1000 ease-in-out"
+                    style={{ width: `${isReady ? 100 : ((5 - countdown) / 5) * 100}%` }}
+                  />
+                </div>
+              </div>
+
+              {/* Download Button */}
+              {isReady && (
+                <button
+                  onClick={() => window.open(DOWNLOAD_URL, '_blank')}
+                  className="w-full h-14 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white rounded-lg shadow-lg shadow-emerald-500/30 font-medium transition-all"
+                >
+                  اضغط هنا للتحميل
+                </button>
+              )}
+
+              {!isReady && (
+                <p className="text-sm text-slate-400">
+                  سيتم فتح رابط التحميل تلقائياً...
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Backdrop */}
+      {showModal && (
+        <div 
+          className="fixed inset-0 z-[90] bg-black/30 backdrop-blur-sm"
+          onClick={() => setShowModal(false)}
+        />
+      )}
     </div>
   );
 }
